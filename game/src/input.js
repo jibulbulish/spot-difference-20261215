@@ -1,5 +1,6 @@
-// Mouse and keyboard input, translated into game actions.
-// Canvas coordinates are always the fixed 1280x720 stage.
+// Mouse, touch and keyboard input, translated into game actions.
+// Canvas coordinates are always the fixed 1280x720 stage, however the
+// window is sized; the stage letterboxes to fit.
 export function attachInput(canvas, actions) {
   function stagePoint(event) {
     const rect = canvas.getBoundingClientRect();
@@ -16,6 +17,7 @@ export function attachInput(canvas, actions) {
     const p = stagePoint(event);
     actions.hover(p.x, p.y);
   });
+  canvas.addEventListener('pointerleave', () => actions.hover(-1, -1));
   window.addEventListener('keydown', (event) => {
     const key = event.key;
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' ', 'Tab'].includes(key)) {
