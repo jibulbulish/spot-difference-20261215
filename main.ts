@@ -1,11 +1,12 @@
 // Twin Lanterns — spot the difference (Node 22, standard library only).
 // The game is this directory's game/ folder: plain static files a desktop
 // browser loads offline (game/index.html and its ES modules, no library, no
-// network request), three procedural scenes with seven hidden differences
-// each. This program copies game/ and screenshots/ from beside this file to
-// /output and writes /output/dossier.json, the summary the judge reads, with
-// the vendored make.fun library.
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
+// network request), six procedural scenes with 52 hidden differences, a
+// zoom lens, combos, hints and a countdown to par. This program copies
+// game/ and screenshots/ from beside this file to /output and writes
+// /output/dossier.json, the summary the judge reads, with the vendored
+// make.fun library. Outside the grader's container, MAKEFUN_OUTPUT_DIR
+// stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
